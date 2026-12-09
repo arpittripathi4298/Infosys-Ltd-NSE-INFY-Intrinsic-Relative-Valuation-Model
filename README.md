@@ -1,45 +1,50 @@
-# Infosys Financial Modeling & Valuation Analysis
+# Infosys Ltd (NSE: INFY) — Intrinsic & Relative Valuation Model
 
-This repository contains a comprehensive financial model and valuation analysis for **Infosys Ltd**. The primary asset is an in-depth Excel model projecting future performance, analyzing historical data, and determining intrinsic value using various valuation methodologies.
+A dynamic, institutional-grade corporate valuation of **Infosys Ltd** built in Microsoft Excel, combining a **10-Year Discounted Cash Flow (DCF)** model, **Comparable Company Analysis (Trading Comps)** across Tier-1 Indian IT peers, and a **3-Step DuPont & Ratio Analysis**.
 
-## 📂 Included Files
+> **Investment Takeaway:** At a Current Market Price (CMP) of **₹1,154**, Infosys trades at a discount across both intrinsic and peer-multiple methodologies, indicating **11.8% to 97.7% implied upside**.
 
-* **`Infosys.xlsx`**: The master spreadsheet containing all financial data, schedules, and valuation models. Please ensure macro settings and iterative calculations are enabled if modifying the circular references in the debt schedules.
+---
 
-## 📊 Model Structure & Key Components
+## 📊 Valuation Summary (CMP: ₹1,154)
 
-The `Infosys.xlsx` workbook is organized into the following analytical tabs:
+| Valuation Methodology | Key Benchmark / Assumption | Implied Share Price | Implied Upside | Signal |
+| :--- | :--- | :---: | :---: | :---: |
+| **DCF — Mid-Year Convention** | WACC: 10.29% \| Terminal Growth: 6.00% | **₹2,281** | +97.7% | Undervalued |
+| **DCF — Normal-Year** | WACC: 10.29% \| Terminal Growth: 6.00% | **₹2,247** | +94.7% | Undervalued |
+| **Trading Comps — P/E** | Peer Median: 20.83x | **₹1,679** | +45.5% | Undervalued |
+| **Trading Comps — EV/EBIT** | Peer Median: 13.18x | **₹1,336** | +15.8% | Undervalued |
+| **Trading Comps — EV/EBITDA** | Peer Median: 11.76x | **₹1,307** | +13.3% | Undervalued |
+| **Trading Comps — EV/Revenue** | Peer Median: 2.93x | **₹1,290** | +11.8% | Undervalued |
 
-1. **Historical Financial Statement & Forecasts**
-   * Historical income statements and balance sheets (2017–2026).
-   * 5-year forward-looking projections (up to 2031) driving the core valuation models.
+---
 
-2. **Ratio & DuPont Analysis**
-   * **Profitability Ratios:** Tracks Gross Profit Margin, EBITDA Margin, and EBIT Margin over the historical and projected periods.
-   * **DuPont Model:** Breaks down Net Profit Margin, Asset Turnover, and Equity Multiplier to analyze Return on Equity (ROE) drivers (Tax Burden, Interest Burden, Operating Margin).
+## 🔍 Model Highlights & Methodology
 
-3. **BETA Calculation**
-   * Regression analysis calculating Infosys's Beta against the **Nifty-500** index to determine systematic risk. Includes variance/covariance and correlation metrics.
+* **Discounted Cash Flow (`DCF Model`):**
+  * **10-Year FCFF Projection:** Forecasts EBIT, D&A, CapEx, and changes in Net Working Capital (NWC) to derive Free Cash Flow to Firm (₹31,004 Cr in Year 1 growing to ₹67,290 Cr in Year 10).
+  * **Cost of Capital (WACC = 10.29%):** Derived via CAPM (`Rf` = 7.46%, `Rm` = 11.22%, Levered Beta = 0.79 → `Ke` = 10.41%) and post-tax Cost of Debt (`Kd` = 3.59% at a 26.4% effective tax rate) across a 98% Equity / 2% Debt capital structure.
+  * **Discounting & Sensitivity:** Models both **Normal-Year** and **Mid-Year** discounting conventions alongside two-way sensitivity matrices stress-testing WACC (10.29%–13.29%) against Terminal Growth Rates (6.00%–9.00%).
+* **Comparable Company Analysis (`COMP Analysis`):**
+  * Benchmarks Infosys against **TCS, HCL Technologies, Wipro, and Tech Mahindra** across EV/Revenue, EV/EBITDA, EV/EBIT, and P/E multiples (evaluating Min, 25th Percentile, Median, Mean, 75th Percentile, and Max).
+  * Adjusts Implied Enterprise Value for Net Cash (`Net Debt` of ₹(13,025) Cr) across 406 Cr diluted shares to compute implied equity values per share.
+* **Fundamental & Risk Diagnostics:**
+  * Includes historical financial statement normalization, common-size vertical analysis, profitability/liquidity/efficiency ratios, **DuPont ROE decomposition**, and regression-based **Beta estimation**.
 
-4. **Discounted Cash Flow (DCF) Model**
-   * Weighted Average Cost of Capital (WACC) calculation (Cost of Equity, Cost of Debt, Capital Structure weights).
-   * Free Cash Flow to Firm (FCFF) projections using EBIT, D&A, and CapEx forecasts.
-   * Terminal Value calculation and derivation of the implied share price.
+## 📂 Repository Structure (`Infosys.xlsx`)
 
-5. **Comparable Company Analysis (COMPs)**
-   * Relative valuation comparing Infosys against industry peers (e.g., **TCS** and **HCL Technologies**).
-   * Analyzes multiples including EV/Revenue, EV/EBITDA, EV/EBIT, and P/E ratios.
+| Tab Name | Purpose |
+| :--- | :--- |
+| `DCF Model` | 10-year FCFF build, WACC, Mid-Year vs. Normal-Year valuation, and sensitivity tables |
+| `COMP Analysis` | Indian IT peer benchmarking, percentile multiples, and implied share price chart |
+| `BETA Calculation` | Market regression and levered/unlevered beta computation |
+| `DuPont Model` | ROE breakdown across Net Profit Margin, Asset Turnover, and Equity Multiplier |
+| `Ratios Analysis` | Liquidity, solvency, efficiency, and profitability metrics |
+| `Common Size Statement` | Vertical analysis of Income Statement and Balance Sheet line items |
+| `Historical Financial Statement` | Normalized multi-year historical financials |
+| `Calculation` / `Data Sheet` / `Manual Data` | Supporting schedules, driver assumptions, and raw market inputs |
 
-6. **Common Size Statements**
-   * Base-100 vertical analysis of the Income Statement and Balance Sheet to evaluate line items as a percentage of total sales/assets over time.
+---
 
-## 🚀 Getting Started
-
-1. Clone or download this repository.
-2. Open `Infosys.xlsx` in Microsoft Excel (version 2016 or newer recommended for optimal formula compatibility).
-3. The **Data Sheet** and **Manual Data** tabs serve as the primary hardcoded input drivers. 
-4. *Note: Avoid making manual changes to the projection cells, as they are formula-driven based on historical CAGR and margin assumptions.*
-
-## ⚠️ Disclaimer
-
-This financial model is provided for educational and informational purposes only. It does not constitute financial, investment, or trading advice. Past performance is not indicative of future results.
+## 🛠 Tools & Skills Demonstrated
+`Financial Modeling` • `DCF Valuation` • `Comparable Company Analysis` • `WACC & CAPM` • `Sensitivity Analysis` • `DuPont Analysis` • `Microsoft Excel`
